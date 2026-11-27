@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: 'Nunito', Arial, sans-serif;
+  color: #f5f0e6;
+  background: radial-gradient(circle at top, #29445b, #101d2b 65%);
+}
+
+.game {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  border: 1px solid #496176;
+  border-radius: 24px;
+  background: rgba(15, 29, 43, 0.94);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
+  text-align: center;
+}
+
+.eyebrow {
+  color: #e9b95b;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 2.5rem;
+}
+
+.subtitle {
+  color: #c0ccd5;
+  line-height: 1.5;
+}
+
+.vault-area {
+  margin: 22px auto 18px;
+}
+
+.vault-area img {
+  width: 230px;
+  height: 190px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 15px rgba(0, 0, 0, 0.3));
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.vault-area.unlocked img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 15px rgba(0, 0, 0, 0.3));
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.vault-status {
+  margin-top: 8px;
+  color: #e9b95b;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.vault-area.unlocked .vault-status {
+  color: #69e3a0;
+}
+
+.controls {
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  font-weight: 800;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #536b7e;
+  border-radius: 10px;
+  outline: none;
+  background: #f7f8fa;
+  color: #152536;
+  font: inherit;
+  font-size: 1rem;
+}
+
+input:focus {
+  border-color: #e9b95b;
+  box-shadow: 0 0 0 3px rgba(233, 185, 91, 0.2);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 17px;
+  background: #e9b95b;
+  color: #172536;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.message {
+  min-height: 28px;
+  margin: 16px 0;
+  color: #d7e1e8;
+  font-weight: 800;
+  text-align: center;
+}
+
+.message.hint {
+  color: #f3ca73;
+}
+
+.message.success {
+  color: #69e3a0;
+}
+
+.message.error {
+  color: #ff9292;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.stat {
+  padding: 13px 8px;
+  border: 1px solid #40566a;
+  border-radius: 12px;
+  background: #1b3043;
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  margin-bottom: 5px;
+  color: #bdcbd5;
+  font-size: 0.8rem;
+}
+
+.stat strong {
+  font-size: 1.5rem;
+}
+
+.warning {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #e8a33e;
+  border-radius: 10px;
+  background: #5a3b1d;
+  color: #ffe0a3;
+  font-weight: 900;
+  text-align: center;
+  animation: pulse 0.9s infinite alternate;
+}
+
+.restart-button {
+  width: 100%;
+  margin-top: 10px;
+  background: #d8e1e8;
+}
+
+.overview[hidden],
+.warning[hidden] {
+  display: none;
+}
+
+.overview {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(3, 10, 17, 0.82);
+  animation: fadeIn 0.3s ease;
+}
+
+.success-box {
+  width: 100%;
+  max-width: 380px;
+  padding: 34px 26px;
+  border: 2px solid #69e3a0;
+  border-radius: 22px;
+  background: #173b34;
+  box-shadow: 0 0 35px rgba(105, 227, 160, 0.25);
+  text-align: center;
+  animation: popIn 0.4s ease;
+}
+
+.success-icon {
+  margin-bottom: 10px;
+  font-size: 3.2rem;
+}
+
+.success-box h2 {
+  margin-bottom: 10px;
+  color: #8af0b6;
+}
+
+.success-box p {
+  margin-bottom: 22px;
+  color: #e1f5e9;
+  line-height: 1.5;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.025); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .game {
+    padding: 24px 18px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .input-row button {
+    width: 100%;
+  }
+}

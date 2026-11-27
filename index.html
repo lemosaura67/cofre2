@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cofre Secreto</title>
+  <link rel="stylesheet" href="css/cofre.css">
+  <script src="js/cofre.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <p class="eyebrow">DESAFIO DE LÓGICA</p>
+      <h1>🔐 Cofre Secreto</h1>
+      <p class="subtitle">Descubra a senha numérica para desbloquear o cofre.</p>
+    </header>
+
+    <section class="vault-area">
+      <img id="vaultImage" src="images/cofre fechado2.png" alt="Cofre fechado">
+      <p id="vaultStatus" class="vault-status">COFRE BLOQUEADO</p>
+    </section>
+
+    <section class="controls">
+      <label for="guessInput">Digite um número de 1 a 50:</label>
+
+      <div class="input-row">
+        <input id="guessInput" type="number" min="1" max="50" placeholder="Ex.: 25">
+        <button id="tryButton">Tentar abrir</button>
+      </div>
+
+      <p id="message" class="message">
+        Aguardando sua primeira tentativa...
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span>Tentativas usadas</span>
+          <strong id="attemptsUsed">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Tentativas restantes</span>
+          <strong id="attemptsLeft">7</strong>
+        </div>
+      </div>
+
+      <p id="warning" class="warning" hidden>
+        ⚠️ Atenção! Restam apenas 2 tentativas!
+      </p>
+
+      <button id="restartButton" class="restart-button">
+        ↻ Reiniciar jogo
+      </button>
+    </section>
+  </main>
+
+  <div id="overview" class="overview" hidden>
+    <div class="success-box">
+      <div class="success-icon">🔓</div>
+      <h2>Cofre desbloqueado!</h2>
+      <p id="successText"></p>
+      <button id="playAgainButton">Jogar novamente</button>
+    </div>
+  </div>
+</body>
+</html>
